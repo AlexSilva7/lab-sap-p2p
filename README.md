@@ -42,6 +42,7 @@ python exemplos/primeira_chamada.py
 | 2.3 | `exemplos/pandas_ler.py` | sim |
 | 2.4 | `exemplos/pandas_filtrar.py` | sim |
 | 2.5 | `exemplos/pandas_agrupar.py` | sim |
+| 2.6 | `exemplos/pandas_juntar.py` | sim |
 
 ## Serviços
 
