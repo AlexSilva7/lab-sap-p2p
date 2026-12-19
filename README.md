@@ -39,6 +39,7 @@ python exemplos/primeira_chamada.py
 | 1.3 | `exemplos/primeira_chamada.py` | sim |
 | 2.1 | `exemplos/tipos.py` | não |
 | 2.2 | `exemplos/listas_dicionarios.py` | não |
+| 2.3 | `exemplos/pandas_ler.py` | sim |
 
 ## Serviços
 
