@@ -1,0 +1,64 @@
+# Laboratório: API mock do S/4HANA
+
+Laboratório do curso **Dados do SAP S/4HANA com Python, do pedido ao pagamento**.
+
+Esta API imita a leitura das APIs OData V2 do S/4HANA (pedidos, requisições, entradas de mercadoria,
+faturas de fornecedor, partidas contábeis e fornecedores). Assim você pratica sem acesso a um SAP real.
+Se a sua empresa já publica essas APIs no BTP, o seu código continua o mesmo: troque só o endereço e as credenciais.
+
+Todos os dados são fictícios e gerados com uma semente fixa, para todo aluno ver os mesmos números das aulas.
+Curso independente, sem vínculo com a SAP SE. SAP e S/4HANA são marcas da SAP SE.
+
+## Como subir
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Mac e Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python -m mock_s4
+```
+
+Abra http://localhost:8000 no navegador. Usuário `aluno`, senha `sap123`.
+
+## Primeira chamada
+
+Com a mock no ar, em outro terminal (com o ambiente ativo):
+
+```bash
+python exemplos/primeira_chamada.py
+```
+
+## Serviços
+
+| Serviço | Entidades |
+| --- | --- |
+| `API_BUSINESS_PARTNER` | `A_Supplier` |
+| `API_PURCHASEREQ_PROCESS_SRV` | `A_PurchaseRequisitionHeader`, `A_PurchaseRequisitionItem` |
+| `API_PURCHASEORDER_PROCESS_SRV` | `A_PurchaseOrder`, `A_PurchaseOrderItem` |
+| `API_MATERIAL_DOCUMENT_SRV` | `A_MaterialDocumentHeader`, `A_MaterialDocumentItem` |
+| `API_SUPPLIERINVOICE_PROCESS_SRV` | `A_SupplierInvoice`, `A_SuplrInvcItemPurOrdRef` |
+| `API_OPLACCTGDOCITEMCUBE_SRV` | `A_OperationalAcctgDocItemCube` |
+
+Endereço base: `http://localhost:8000/sap/opu/odata/sap/<SERVIÇO>/<ENTIDADE>`
+
+Consultas aceitas: `$filter` (eq, ne, gt, ge, lt, le, and, or, not, substringof, startswith, endswith),
+`$select`, `$expand`, `$orderby`, `$top`, `$skip`, `$inlinecount=allpages`, `/$count`, `$metadata`
+e acesso por chave, como `A_PurchaseOrder('4500001234')`. Acima de 1.000 registros, a resposta vem em
+páginas, com o link `__next`, como no SAP.
+
+A data de corte do laboratório ("hoje") é 30/11/2026. A mock imita o formato das APIs do SAP, mas não
+todos os campos nem todo o comportamento delas.
+
+## Fidelidade às APIs da SAP
+
+Os nomes de serviço, de entidade, de campo e de navegação foram conferidos com os modelos oficiais que a SAP
+distribui no SAP Cloud SDK (gerados a partir das especificações do SAP Business Accelerator Hub). A resposta segue
+o formato JSON do OData V2 usado pelo SAP Gateway: `{"d": {"results": [...]}}`, datas como `/Date(ms)/` e
+números decimais como texto.
+
+Na autenticação, a mock usa usuário e senha (Basic). No BTP, é comum a API exigir OAuth 2.0: você pede um token
+e manda esse token no cabeçalho, em vez da senha. O resto do código não muda.

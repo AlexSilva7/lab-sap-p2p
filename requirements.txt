@@ -1,0 +1,5 @@
+fastapi>=0.110
+uvicorn>=0.29
+faker>=24
+requests>=2.31
+pandas>=2.2
