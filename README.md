@@ -32,6 +32,13 @@ Com a mock no ar, em outro terminal (com o ambiente ativo):
 python exemplos/primeira_chamada.py
 ```
 
+## Exemplos das aulas
+
+| Aula | Arquivo | Precisa da mock no ar? |
+| --- | --- | --- |
+| 1.3 | `exemplos/primeira_chamada.py` | sim |
+| 2.1 | `exemplos/tipos.py` | não |
+
 ## Serviços
 
 | Serviço | Entidades |
