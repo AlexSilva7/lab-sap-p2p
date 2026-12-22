@@ -44,6 +44,7 @@ python exemplos/primeira_chamada.py
 | 2.5 | `exemplos/pandas_agrupar.py` | sim |
 | 2.6 | `exemplos/pandas_juntar.py` | sim |
 | 2.7 | `exemplos/pandas_exportar.py` | sim (gera arquivos .xlsx e .csv na pasta em que você rodar) |
+| 3.6 | `exemplos/seguir_pedido.py` | sim |
 
 ## Serviços
 
