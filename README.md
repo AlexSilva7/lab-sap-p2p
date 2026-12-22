@@ -45,6 +45,9 @@ python exemplos/primeira_chamada.py
 | 2.6 | `exemplos/pandas_juntar.py` | sim |
 | 2.7 | `exemplos/pandas_exportar.py` | sim (gera arquivos .xlsx e .csv na pasta em que você rodar) |
 | 3.6 | `exemplos/seguir_pedido.py` | sim |
+| 4.2 | `exemplos/ler_metadata.py` | sim |
+| 4.5 | `exemplos/contar_registros.py` | sim |
+| 4.6 | `exemplos/conferir_api.py` | sim |
 
 ## Serviços
 
