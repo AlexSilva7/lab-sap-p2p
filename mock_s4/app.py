@@ -3,6 +3,8 @@ import base64
 import os
 import re
 from html import escape
+from itertools import count
+from urllib.parse import quote
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
@@ -14,7 +16,11 @@ from .servicos import SERVICOS
 USUARIO = os.environ.get("MOCK_USUARIO", "aluno")
 SENHA = os.environ.get("MOCK_SENHA", "sap123")
 PREFIXO = "/sap/opu/odata/sap"
-PAGINA_SERVIDOR = 1000      # como no SAP: acima disso, a resposta vem em páginas com __next
+# acima deste total, a resposta vem em páginas com __next (python -m mock_s4 --pagina 200)
+PAGINA_SERVIDOR = int(os.environ.get("MOCK_PAGINA", "1000"))
+# com --falhas, a cada 3 chamadas a primeira devolve 503, para treinar a nova tentativa
+FALHAS = os.environ.get("MOCK_FALHAS") == "1"
+_chamadas = count()
 
 app = FastAPI(title="API mock do S/4HANA · curso Dados do SAP com Python", docs_url=None, redoc_url=None)
 
@@ -44,6 +50,8 @@ async def autenticacao(request: Request, call_next):
             r = erro(401, "/IWFND/CM_CONSUMER/401", "Usuário ou senha inválidos")
             r.headers["WWW-Authenticate"] = 'Basic realm="SAP NetWeaver Application Server (mock)"'
             return r
+        if FALHAS and next(_chamadas) % 3 == 0:
+            return erro(503, "MOCK/503", "Serviço temporariamente indisponível (falha simulada com --falhas)")
     return await call_next(request)
 
 
@@ -181,7 +189,7 @@ def ler(servico: str, caminho: str, request: Request):
         params["$skip"] = str(fim)
         if top is not None:
             params["$top"] = str(top - PAGINA_SERVIDOR)
-        proximo = f"{base}/{servico}/{caminho}?" + "&".join(f"{k}={v}" for k, v in params.items())
+        proximo = f"{base}/{servico}/{caminho}?" + "&".join(f"{k}={quote(v)}" for k, v in params.items())
     pagina = rows[skip:fim]
     select = [c.strip() for c in q.get("$select", "").split(",") if c.strip()]
     for c in select:

@@ -48,6 +48,14 @@ python exemplos/primeira_chamada.py
 | 4.2 | `exemplos/ler_metadata.py` | sim |
 | 4.5 | `exemplos/contar_registros.py` | sim |
 | 4.6 | `exemplos/conferir_api.py` | sim |
+| 5.1 | `exemplos/funcao_buscar.py` | sim |
+| 5.2 | `exemplos/filtrar_api.py` | sim |
+| 5.3 | `exemplos/escolher_campos.py` | sim |
+| 5.4 | `exemplos/expandir_itens.py` | sim |
+| 5.5 | `exemplos/paginar.py` | sim, de preferência com `--pagina 200` |
+| 5.6 | `exemplos/converter_tipos.py` | sim |
+| 5.7 | `exemplos/tratar_erros.py` | sim, de preferência com `--falhas` |
+| 5.8 | `exemplos/usar_cliente.py` (usa `exemplos/cliente_sap.py`) | sim |
 
 ## Serviços
 
@@ -66,6 +74,11 @@ Consultas aceitas: `$filter` (eq, ne, gt, ge, lt, le, and, or, not, substringof,
 `$select`, `$expand`, `$orderby`, `$top`, `$skip`, `$inlinecount=allpages`, `/$count`, `$metadata`
 e acesso por chave, como `A_PurchaseOrder('4500001234')`. Acima de 1.000 registros, a resposta vem em
 páginas, com o link `__next`, como no SAP.
+
+Para treinar (módulo 5), a mock aceita duas opções:
+
+- `python -m mock_s4 --pagina 200`: no máximo 200 registros por resposta, para ver a paginação.
+- `python -m mock_s4 --falhas`: a cada 3 chamadas, a primeira devolve o erro 503, para ver as novas tentativas.
 
 A data de corte do laboratório ("hoje") é 30/11/2026. A mock imita o formato das APIs do SAP, mas não
 todos os campos nem todo o comportamento delas.

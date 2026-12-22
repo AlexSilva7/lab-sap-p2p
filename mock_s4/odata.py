@@ -176,7 +176,7 @@ def ordenar(rows, texto, campos):
         if nome not in campos:
             raise ErroOData(400, "SY/530", f"Propriedade '{nome}' não existe nesta entidade")
         desc = bool(dirc) and dirc[0].lower() == "desc"
-        rows = sorted(rows, key=lambda r: (r.get(nome) is None, r.get(nome) or ""), reverse=desc)
+        rows = sorted(rows, key=lambda r: (r.get(nome) is not None, r.get(nome) if r.get(nome) is not None else ""), reverse=desc)
     return rows
 
 
