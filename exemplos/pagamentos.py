@@ -52,13 +52,16 @@ def aging(faturas):
     return tabela.sort_values("Total", ascending=False).round(2)
 
 
-def carregar():
-    """Monta a base, confere os totais e devolve (base, faturas), com as faturas já classificadas."""
+def carregar(corte=None):
+    """Monta a base, confere os totais e devolve (base, faturas), com as faturas já classificadas.
+
+    corte: para ver a situação em uma data do passado (aula 8.6).
+    """
     sap = conectar()
-    base, faturas = montar_base(sap)
+    base, faturas = montar_base(sap, corte)
     conferir(base, faturas)
 
     nomes = sap.tabela("API_BUSINESS_PARTNER", "A_Supplier", select="Supplier,SupplierName")
     nomes.columns = ["InvoicingParty", "Fornecedor"]
     faturas = faturas.merge(nomes, on="InvoicingParty", how="left", validate="many_to_one")
-    return base, classificar(faturas)
+    return base, classificar(faturas, HOJE if corte is None else corte)

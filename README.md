@@ -70,9 +70,18 @@ python exemplos/primeira_chamada.py
 | 7.5 | `exemplos/pagamos_em_dia.py` | sim |
 | 7.6 | `exemplos/lead_time.py` | sim |
 | 7.7 | `exemplos/relatorio_pagamentos.py` | sim (gera `relatorio_pagamentos.xlsx` na pasta em que você rodar) |
+| 8.1 | `exemplos/fontes_forecast.py` | sim |
+| 8.2 | `exemplos/faturas_semana.py` | sim |
+| 8.3 | `exemplos/recebido_sem_fatura.py` | sim |
+| 8.4 | `exemplos/pedidos_a_receber.py` | sim |
+| 8.5 | `exemplos/projecao_caixa.py` | sim |
+| 8.6 | `exemplos/testar_forecast.py` | sim |
+| 8.7 | `exemplos/relatorio_forecast.py` | sim (gera `forecast_2026-11-30.xlsx` na pasta em que você rodar) |
 
 Os exemplos do módulo 6 usam `exemplos/base_p2p.py`, que monta a base com pedido, entrada, fatura e pagamento.
 Os do módulo 7 usam também `exemplos/pagamentos.py`, com as regras do relatório: status, dias de atraso e aging.
+Os do módulo 8 usam também `exemplos/forecast.py`, com a projeção de caixa: dias de pagamento, feriados e limites para ajustar.
+Para ver os mesmos números das aulas do módulo 8, suba a mock sem `--casos`: a devolução incluída ali acrescenta R$ 250,00 a receber.
 
 ## Serviços
 

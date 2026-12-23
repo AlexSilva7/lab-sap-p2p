@@ -28,7 +28,7 @@ def conectar():
     return ClienteSAP("http://localhost:8000/sap/opu/odata/sap", "aluno", "sap123")
 
 
-def ler_itens(sap):
+def ler_itens(sap, corte=None):
     """Uma linha por item de pedido, com a data, o fornecedor e o valor."""
     itens = sap.tabela(
         "API_PURCHASEORDER_PROCESS_SRV", "A_PurchaseOrderItem",
@@ -38,13 +38,16 @@ def ler_itens(sap):
     pedidos = sap.tabela("API_PURCHASEORDER_PROCESS_SRV", "A_PurchaseOrder",
                          select="PurchaseOrder,Supplier,PurchaseOrderDate")
     fornecedores = sap.tabela("API_BUSINESS_PARTNER", "A_Supplier", select="Supplier,SupplierName")
+    if corte is not None:
+        pedidos = pedidos[pedidos["PurchaseOrderDate"] <= corte]
+        itens = itens[itens["PurchaseOrder"].isin(pedidos["PurchaseOrder"])].copy()
 
     itens["ValorPedido"] = (itens["OrderQuantity"] * itens["NetPriceAmount"] / itens["NetPriceQuantity"]).round(2)
     itens = itens.merge(pedidos, on="PurchaseOrder", how="left", validate="many_to_one")
     return itens.merge(fornecedores, on="Supplier", how="left", validate="many_to_one")
 
 
-def ler_entradas(sap):
+def ler_entradas(sap, corte=None):
     """As entradas da MIGO, resumidas: uma linha por item de pedido."""
     movimentos = sap.tabela(
         "API_MATERIAL_DOCUMENT_SRV", "A_MaterialDocumentItem",
@@ -56,6 +59,8 @@ def ler_entradas(sap):
                             select="MaterialDocument,MaterialDocumentYear,PostingDate")
     movimentos = movimentos.merge(documentos, on=["MaterialDocument", "MaterialDocumentYear"], how="left",
                                   validate="many_to_one")
+    if corte is not None:
+        movimentos = movimentos[movimentos["PostingDate"] <= corte].copy()
 
     # A quantidade vem sempre positiva: quem diz se entrou ou saiu é o tipo de movimento
     sinal = movimentos["GoodsMovementType"].isin(SAIDAS).map({True: -1, False: 1})
@@ -69,7 +74,7 @@ def ler_entradas(sap):
     )
 
 
-def ler_faturas(sap):
+def ler_faturas(sap, corte=None):
     """Uma linha por fatura, com o vencimento e a situação do pagamento."""
     faturas = sap.tabela(
         "API_SUPPLIERINVOICE_PROCESS_SRV", "A_SupplierInvoice",
@@ -91,6 +96,11 @@ def ler_faturas(sap):
     faturas = faturas.merge(das_faturas.drop(columns=["FiscalYear", "AccountingDocumentType"]), on="Chave", how="left",
                             validate="one_to_one")
     faturas["ValorLiquido"] = -faturas["AmountInCompanyCodeCurrency"]      # o que devemos vem negativo
+    if corte is not None:
+        faturas = faturas[faturas["PostingDate"] <= corte].copy()
+        depois = faturas["ClearingDate"] > corte                           # naquela data, ainda não tinha sido paga
+        faturas.loc[depois, ["ClearingAccountingDocument", "ClearingDocFiscalYear"]] = ""
+        faturas.loc[depois, "ClearingDate"] = pd.NaT
 
     # 2. Partida -> documento de compensação. O tipo diz se foi pagamento ou só um acerto
     tipos = partidas[["AccountingDocument", "FiscalYear", "AccountingDocumentType"]].drop_duplicates()
@@ -146,15 +156,20 @@ def resumir_faturado(itens, faturas):
     )
 
 
-def montar_base(sap):
-    """Devolve (base, faturas)."""
-    faturas = ler_faturas(sap)
+def montar_base(sap, corte=None):
+    """Devolve (base, faturas).
+
+    corte: monta a base como ela estava naquela data, sem nada do que aconteceu depois (aula 8.6).
+    """
+    faturas = ler_faturas(sap, corte)
     itens_fatura = ler_itens_fatura(sap)
+    if corte is not None:
+        itens_fatura = itens_fatura.merge(faturas[FATURA], on=FATURA)      # só os itens das faturas que já existiam
     com_pedido = set(itens_fatura["SupplierInvoice"] + itens_fatura["FiscalYear"])
     faturas["TemPedido"] = (faturas["SupplierInvoice"] + faturas["FiscalYear"]).isin(com_pedido)
 
-    base = ler_itens(sap)
-    base = base.merge(ler_entradas(sap), on=ITEM, how="left", validate="one_to_one")
+    base = ler_itens(sap, corte)
+    base = base.merge(ler_entradas(sap, corte), on=ITEM, how="left", validate="one_to_one")
     base = base.merge(resumir_faturado(itens_fatura, faturas), on=ITEM, how="left", validate="one_to_one")
 
     # Item sem entrada ou sem fatura fica vazio depois do merge. Em valor e quantidade, vazio é zero
