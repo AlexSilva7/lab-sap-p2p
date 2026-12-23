@@ -73,7 +73,8 @@ def ler_faturas(sap):
     """Uma linha por fatura, com o vencimento e a situação do pagamento."""
     faturas = sap.tabela(
         "API_SUPPLIERINVOICE_PROCESS_SRV", "A_SupplierInvoice",
-        select="SupplierInvoice,FiscalYear,InvoicingParty,SupplierInvoiceIDByInvcgParty,PostingDate,InvoiceGrossAmount",
+        select="SupplierInvoice,FiscalYear,InvoicingParty,SupplierInvoiceIDByInvcgParty,PostingDate,InvoiceGrossAmount,"
+               "PaymentBlockingReason",
         numeros=["InvoiceGrossAmount"],
     )
     partidas = sap.tabela(
@@ -140,6 +141,7 @@ def resumir_faturado(itens, faturas):
         ValorRetido=("ValorRetido", "sum"),
         ValorAberto=("ValorAberto", "sum"),
         ProximoVencimento=("Vencimento", "min"),
+        UltimaFatura=("PostingDate", "max"),
         UltimoPagamento=("Pagamento", "max"),
     )
 

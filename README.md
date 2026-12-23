@@ -63,8 +63,16 @@ python exemplos/primeira_chamada.py
 | 6.5 | `exemplos/pagamento_item.py` | sim |
 | 6.6 | `exemplos/casos_especiais.py` | sim, com `--casos` |
 | 6.7 | `exemplos/gerar_base.py` | sim (gera `base_p2p.xlsx` na pasta em que você rodar) |
+| 7.1 | `exemplos/situacao_faturas.py` | sim |
+| 7.2 | `exemplos/pagamentos_fornecedor.py` | sim |
+| 7.3 | `exemplos/aging_faixas.py` | sim |
+| 7.4 | `exemplos/aging_fornecedor.py` | sim |
+| 7.5 | `exemplos/pagamos_em_dia.py` | sim |
+| 7.6 | `exemplos/lead_time.py` | sim |
+| 7.7 | `exemplos/relatorio_pagamentos.py` | sim (gera `relatorio_pagamentos.xlsx` na pasta em que você rodar) |
 
 Os exemplos do módulo 6 usam `exemplos/base_p2p.py`, que monta a base com pedido, entrada, fatura e pagamento.
+Os do módulo 7 usam também `exemplos/pagamentos.py`, com as regras do relatório: status, dias de atraso e aging.
 
 ## Serviços
 
