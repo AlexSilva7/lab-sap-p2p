@@ -56,6 +56,15 @@ python exemplos/primeira_chamada.py
 | 5.6 | `exemplos/converter_tipos.py` | sim |
 | 5.7 | `exemplos/tratar_erros.py` | sim, de preferência com `--falhas` |
 | 5.8 | `exemplos/usar_cliente.py` (usa `exemplos/cliente_sap.py`) | sim |
+| 6.1 | `exemplos/conferir_chaves.py` | sim |
+| 6.2 | `exemplos/juntar_errado.py` | sim |
+| 6.3 | `exemplos/pedidos_entradas.py` | sim |
+| 6.4 | `exemplos/faturas_vencimento.py` | sim |
+| 6.5 | `exemplos/pagamento_item.py` | sim |
+| 6.6 | `exemplos/casos_especiais.py` | sim, com `--casos` |
+| 6.7 | `exemplos/gerar_base.py` | sim (gera `base_p2p.xlsx` na pasta em que você rodar) |
+
+Os exemplos do módulo 6 usam `exemplos/base_p2p.py`, que monta a base com pedido, entrada, fatura e pagamento.
 
 ## Serviços
 
@@ -75,10 +84,12 @@ Consultas aceitas: `$filter` (eq, ne, gt, ge, lt, le, and, or, not, substringof,
 e acesso por chave, como `A_PurchaseOrder('4500001234')`. Acima de 1.000 registros, a resposta vem em
 páginas, com o link `__next`, como no SAP.
 
-Para treinar (módulo 5), a mock aceita duas opções:
+Para treinar, a mock aceita três opções:
 
 - `python -m mock_s4 --pagina 200`: no máximo 200 registros por resposta, para ver a paginação.
 - `python -m mock_s4 --falhas`: a cada 3 chamadas, a primeira devolve o erro 503, para ver as novas tentativas.
+- `python -m mock_s4 --casos`: inclui 5 pedidos com estorno, devolução, imposto retido e adiantamento (aula 6.6).
+  Os outros dados não mudam.
 
 A data de corte do laboratório ("hoje") é 30/11/2026. A mock imita o formato das APIs do SAP, mas não
 todos os campos nem todo o comportamento delas.

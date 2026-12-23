@@ -3,6 +3,7 @@
 Tudo sai de sementes fixas: todo aluno vê os mesmos números das aulas.
 Nenhum dado aqui vem de empresa real.
 """
+import os
 import random
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -323,6 +324,16 @@ def gerar():
             DocumentDate=d_pag, NetDueDate=d_pag, DebitCreditCode="S", AmountInCompanyCodeCurrency=q2("6250"),
             CompanyCodeCurrency=MOEDA, PaymentTerms="", OriginalReferenceDocument="", DocumentReferenceID="F110",
             ClearingAccountingDocument=doc, ClearingDate=d_pag))
+
+    if os.environ.get("MOCK_CASOS") == "1":
+        from .casos import incluir_casos
+        incluir_casos(T)
+
+    # ano do documento de compensação e marcas de estorno
+    for l in T["A_OperationalAcctgDocItemCube"]:
+        l.setdefault("ClearingDocFiscalYear", str(l["ClearingDate"].year) if l["ClearingDate"] else "")
+        l.setdefault("IsReversal", False)
+        l.setdefault("IsReversed", False)
 
     # ordena como o SAP devolveria (pela chave)
     from .servicos import SERVICOS
