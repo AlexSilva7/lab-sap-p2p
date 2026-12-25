@@ -77,10 +77,18 @@ python exemplos/primeira_chamada.py
 | 8.5 | `exemplos/projecao_caixa.py` | sim |
 | 8.6 | `exemplos/testar_forecast.py` | sim |
 | 8.7 | `exemplos/relatorio_forecast.py` | sim (gera `forecast_2026-11-30.xlsx` na pasta em que você rodar) |
+| 9.1 | `exemplos/tres_pontas.py` | sim |
+| 9.2 | `exemplos/preco_divergente.py` | sim |
+| 9.3 | `exemplos/cobrado_a_mais.py` | sim |
+| 9.4 | `exemplos/nota_repetida.py` | sim |
+| 9.5 | `exemplos/fatura_sem_pedido.py` | sim |
+| 9.6 | `exemplos/lista_excecoes.py` | sim |
+| 9.7 | `exemplos/relatorio_excecoes.py` | sim (gera `excecoes_2026-11-30.xlsx` na pasta em que você rodar) |
 
 Os exemplos do módulo 6 usam `exemplos/base_p2p.py`, que monta a base com pedido, entrada, fatura e pagamento.
 Os do módulo 7 usam também `exemplos/pagamentos.py`, com as regras do relatório: status, dias de atraso e aging.
 Os do módulo 8 usam também `exemplos/forecast.py`, com a projeção de caixa: dias de pagamento, feriados e limites para ajustar.
+Os do módulo 9 usam também `exemplos/controles.py`, com os controles e os limites para ajustar: preço, quantidade, nota repetida e fatura sem pedido.
 Para ver os mesmos números das aulas do módulo 8, suba a mock sem `--casos`: a devolução incluída ali acrescenta R$ 250,00 a receber.
 
 ## Serviços
